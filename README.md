@@ -5,20 +5,20 @@ This project follows **Robert C. Martin's Clean Architecture** (also known as He
 ```
 ┌───────────────────────────────────────────────────────────────────┐
 │                    Presentation (WebAPI)                          │
-│  Controllers · Middleware · OpenAPI · JWT Auth                   │
-│  ┌───────────────────────────────────────────────────────────┐   │
-│  │               Infrastructure Layer                        │   │
-│  │  EF Core · Identity · JWT Service · Repositories          │   │
-│  │  ┌───────────────────────────────────────────────────┐   │   │
-│  │  │              Application Layer                    │   │   │
-│  │  │  CQRS  · DTOs  · Interfaces  │   │   │
-│  │  │  ┌───────────────────────────────────────────┐   │   │   │
-│  │  │  │              Domain Layer                 │   │   │   │
-│  │  │  │  Entities  · Enums         │   │   │   │
-│  │  │  │  (Zero external dependencies)             │   │   │   │
-│  │  │  └───────────────────────────────────────────┘   │   │   │
-│  │  └───────────────────────────────────────────────────┘   │   │
-│  └───────────────────────────────────────────────────────────┘   │
+│   Controllers · Middleware · OpenAPI · JWT Auth                   │
+│  ┌───────────────────────────────────────────────────────────┐    │
+│  │               Infrastructure Layer                        │    │
+│  │  EF Core · Identity · JWT Service · Repositories          │    │
+│  │  ┌───────────────────────────────────────────────────┐    │    │
+│  │  │              Application Layer                    │    │    │
+│  │  │  CQRS · Interfaces · Mappings · UseCases          │    │    │
+│  │  │  ┌───────────────────────────────────────────┐    │    │    │
+│  │  │  │              Domain Layer                 │    │    │    │
+│  │  │  │  Entities  · Enums                        │    │    │    │
+│  │  │  │  (Zero external dependencies)             │    │    │    │
+│  │  │  └───────────────────────────────────────────┘    │    │    │
+│  │  └───────────────────────────────────────────────────┘    │    │
+│  └───────────────────────────────────────────────────────────┘    │
 └───────────────────────────────────────────────────────────────────┘
               ← Dependencies flow inward
 ```
@@ -28,9 +28,9 @@ This project follows **Robert C. Martin's Clean Architecture** (also known as He
 | Layer              | Dependencies                | Responsibility                                             |
 | ------------------ | --------------------------- | ---------------------------------------------------------- |
 | **Domain**         | None                        | Core business entities, enums.                             |
-| **Application**    | Domain, EF Core             | CQRS, DTOs, interfaces.                                    |
+| **Application**    | Domain, EF Core             | CQRS, Mappings, Use cases, interfaces.                     |
 | **Infrastructure** | Application                 | EF Core DbContext, Identity, JWT, service implementations. |
-| **WebAPI**         | Application, Infrastructure | Controllers, middleware, Swagger, configuration.           |
+| **WebAPI**         | Application, Infrastructure | Controllers, middleware, OpenAPI, configuration.           |
 
 ### Entity framework commands
 

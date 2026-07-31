@@ -15,7 +15,7 @@ public class Department
     {
         Id = Guid.NewGuid();
         Code = code.Trim().ToUpper();
-        Name = Name.Trim();
+        Name = name.Trim();
         IsActive = true;
         CreatedAt = DateTime.UtcNow;
     }
