@@ -1,21 +1,27 @@
+## 🏗 Architecture
+
+This project follows **Robert C. Martin's Clean Architecture** (also known as Hexagonal / Onion Architecture). The dependency rule is strictly enforced: **source code dependencies only point inward**.
+
+```
 ┌───────────────────────────────────────────────────────────────────┐
-│ Presentation (WebAPI) │
-│ Controllers · Middleware · OpenAPI · JWT Auth │
-│ ┌───────────────────────────────────────────────────────────┐ │
-│ │ Infrastructure Layer │ │
-│ │ EF Core · Identity · JWT Service · Repositories │ │
-│ │ ┌───────────────────────────────────────────────────┐ │ │
-│ │ │ Application Layer │ │ │
-│ │ │ CQRS · DTOs · Usecases · Interfaces │ │ │
-│ │ │ ┌───────────────────────────────────────────┐ │ │ │
-│ │ │ │ Domain Layer │ │ │ │
-│ │ │ │ Entities · Enums │ │ │ │
-│ │ │ │ (Zero external dependencies) │ │ │ │
-│ │ │ └───────────────────────────────────────────┘ │ │ │
-│ │ └───────────────────────────────────────────────────┘ │ │
-│ └───────────────────────────────────────────────────────────┘ │
+│                    Presentation (WebAPI)                          │
+│  Controllers · Middleware · OpenAPI · JWT Auth                   │
+│  ┌───────────────────────────────────────────────────────────┐   │
+│  │               Infrastructure Layer                        │   │
+│  │  EF Core · Identity · JWT Service · Repositories          │   │
+│  │  ┌───────────────────────────────────────────────────┐   │   │
+│  │  │              Application Layer                    │   │   │
+│  │  │  CQRS  · DTOs  · Interfaces  │   │   │
+│  │  │  ┌───────────────────────────────────────────┐   │   │   │
+│  │  │  │              Domain Layer                 │   │   │   │
+│  │  │  │  Entities  · Enums         │   │   │   │
+│  │  │  │  (Zero external dependencies)             │   │   │   │
+│  │  │  └───────────────────────────────────────────┘   │   │   │
+│  │  └───────────────────────────────────────────────────┘   │   │
+│  └───────────────────────────────────────────────────────────┘   │
 └───────────────────────────────────────────────────────────────────┘
-← Dependencies flow inward
+              ← Dependencies flow inward
+```
 
 ### Layer Responsibilities
 
@@ -28,7 +34,7 @@
 
 ### Entity framework commands
 
-In **development mode**, the database is automatically created on startup with all tables (including Identity tables like `AspNetUsers`, `AspNetRoles`).
+**Use the following commands for Entityframework**.
 
 To switch to **persistent data with migrations**:
 
