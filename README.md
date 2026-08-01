@@ -53,7 +53,7 @@ dotnet ef database update -p Infrastructure -s API
 
 ### Unit Test
 
-Implemented unit tests using **NUnit and Moq. ** Use following commands for unit test execution and list
+Implemented unit tests using **NUnit and Moq.** Use following commands for unit test execution and list
 
 ```bash
 # 1. To list test cases
