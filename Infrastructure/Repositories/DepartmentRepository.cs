@@ -1,4 +1,4 @@
-using Application.Common.Interfaces.Repositories;
+using Application.Features.Departments.Interfaces;
 using Domain.Entities;
 using Infrastructure.Persistence;
 
@@ -16,12 +16,9 @@ public class DepartmentRepository : IDepartmentRepository
     }
 
 
-    public async Task<Department> Create(Department department)
+    public async Task<bool> Create(Department department, CancellationToken cancellationToken)
     {
-        await _context.Departments.AddAsync(department);
-
-        await _context.SaveChangesAsync();
-
-        return department;
+        await _context.Departments.AddAsync(department, cancellationToken);
+        return await _context.SaveChangesAsync(cancellationToken) > 0;
     }
 }

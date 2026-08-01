@@ -1,3 +1,5 @@
+using Application.Common.Interfaces;
+using Application.Features.Departments;
 using Application.Features.Departments.Create;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -8,7 +10,8 @@ public static class DependencyInjection
     public static IServiceCollection AddApplication(this IServiceCollection service)
     {
         service.AddScoped<CreateDepartmentHandler>();
-        
+        service.AddScoped<IValidator<CreateDepartmentCommand>, CreateDepartmentValidator>();
+
         return service;
     }
 }

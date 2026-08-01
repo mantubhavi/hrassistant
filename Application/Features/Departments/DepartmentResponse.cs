@@ -1,4 +1,4 @@
-namespace Application.Features.Departments.Create;
+namespace Application.Features.Departments;
 
 public class DepartmentResponse
 {

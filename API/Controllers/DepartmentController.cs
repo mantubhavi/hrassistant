@@ -1,3 +1,5 @@
+using Application.Common.Models;
+using Application.Features.Departments;
 using Application.Features.Departments.Create;
 using Microsoft.AspNetCore.Mvc;
 
@@ -14,14 +16,10 @@ public class DepartmentController : ControllerBase
     }
 
     [HttpPost("create-department")]
-    public async Task<ActionResult<DepartmentResponse>> CreateDepartment([
-        FromBody] CreateDepartmentCommand request)
+    public async Task<ApiResponse<DepartmentResponse>> CreateDepartment([
+        FromBody] CreateDepartmentCommand request, CancellationToken cancellationToken)
     {
-        var response = await _createDepartmentHandler.Handle(request);
-        if (response is null)
-        {
-            return BadRequest();
-        }
+        var response = await _createDepartmentHandler.Handle(request, cancellationToken);
         return response;
     }
 }

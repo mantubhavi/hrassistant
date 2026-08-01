@@ -1,4 +1,4 @@
-using Application.Common.Interfaces.Repositories;
+using Application.Features.Departments.Interfaces;
 using Infrastructure.Persistence;
 using Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
@@ -17,7 +17,7 @@ public static class DependencyInjection
         {
             opt.UseSqlite(configuration.GetConnectionString("DefaultConnection"));
         });
-        
+
         services.AddScoped<IDepartmentRepository, DepartmentRepository>();
         return services;
     }
