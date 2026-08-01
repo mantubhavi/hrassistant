@@ -43,7 +43,7 @@ public class CreateDepartmentHandlerTests
 
     [TestCase("OPS")]
     [TestCase("IT")]
-    public async Task Handle_Should_Create_Department(string code)
+    public async Task Handle_Should_Create_Department_With_Different_Codes(string code)
     {
         // Arrange
         var command = new CreateDepartmentCommand

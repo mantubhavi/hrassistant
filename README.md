@@ -50,3 +50,21 @@ dotnet ef database update -p Infrastructure -s API
 ```
 
 ---
+
+### Unit Test
+
+Implemented unit tests using **NUnit and Moq. ** Use following commands for unit test execution and list
+
+```bash
+# 1. To list test cases
+dotnet test --list-tests
+
+# 2. To execute test cases
+dotnet test
+-- or
+dotnet test Tests/Application.UnitTests
+
+#3. To execute specific test case
+dotnet test --filter "Name=Handle_Should_Create_Department"
+dotnet test --filter "Name=Handle_Should_Create_Department_With_Different_Codes"
+```
