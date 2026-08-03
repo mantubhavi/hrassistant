@@ -6,16 +6,13 @@ Content-Type: application/json
 Accept: application/json
 
 {
-    "Code":"HR",
-    "Name":"Human Rights"
+    "Code":"Fin",
+    "Name":"Finance"
 }
 
 ###
-GET {{API_HostAddress}}/weatherforecast/
+GET {{API_HostAddress}}/api/department/get-all-department
 Accept: application/json
 
-###
-POST {{API_HostAddress}}/weatherforecast?id=1
-Accept: application/json
 
 ###

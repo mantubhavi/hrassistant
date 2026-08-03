@@ -1,4 +1,5 @@
 using Application.Common.Interfaces;
+using Application.Departments.Get;
 using Application.Features.Departments;
 using Application.Features.Departments.Create;
 using Microsoft.Extensions.DependencyInjection;
@@ -11,6 +12,8 @@ public static class DependencyInjection
     {
         service.AddScoped<CreateDepartmentHandler>();
         service.AddScoped<IValidator<CreateDepartmentCommand>, CreateDepartmentValidator>();
+
+        service.AddScoped<GetAllDepartmentHandler>();
 
         return service;
     }

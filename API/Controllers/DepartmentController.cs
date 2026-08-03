@@ -1,4 +1,5 @@
 using Application.Common.Models;
+using Application.Departments.Get;
 using Application.Features.Departments;
 using Application.Features.Departments.Create;
 using Microsoft.AspNetCore.Mvc;
@@ -10,9 +11,15 @@ namespace API.Controllers;
 public class DepartmentController : ControllerBase
 {
     private readonly CreateDepartmentHandler _createDepartmentHandler;
-    public DepartmentController(CreateDepartmentHandler createDepartmentHandler)
+    private readonly GetAllDepartmentHandler _getAllDepartmentHandler;
+
+    public DepartmentController(
+        CreateDepartmentHandler createDepartmentHandler,
+        GetAllDepartmentHandler getAllDepartmentHandler
+        )
     {
         _createDepartmentHandler = createDepartmentHandler;
+        _getAllDepartmentHandler = getAllDepartmentHandler;
     }
 
     [HttpPost("create-department")]
@@ -21,5 +28,12 @@ public class DepartmentController : ControllerBase
     {
         var response = await _createDepartmentHandler.Handle(request, cancellationToken);
         return response;
+    }
+
+    [HttpGet("get-all-department")]
+    public async Task<ApiResponse<List<DepartmentResponse>>> GetAllDepartment(
+        CancellationToken cancellationToken)
+    {
+        return await _getAllDepartmentHandler.GetAllDepartments(cancellationToken);
     }
 }

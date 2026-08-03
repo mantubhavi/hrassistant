@@ -24,4 +24,12 @@ public static class DepartmentMappings
             command.Code,
             command.Name);
     }
+
+    public static List<DepartmentResponse> ToResponse(
+        this IEnumerable<Department> departments)
+    {
+        return departments
+            .Select(x => x.ToResponse())
+            .ToList();
+    }
 }

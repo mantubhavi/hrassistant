@@ -31,6 +31,13 @@ public class CreateDepartmentHandler
                 errors);
         }
 
+        if (await _repository
+            .DepartmentCodeExists(command.Code.ToUpper(), cancellationToken))
+        {
+            return ApiResponse<DepartmentResponse>.FailureResponse(
+                $"Department code {command.Code.ToUpper()} already exists", errors);
+        }
+
         var department = command.ToEntity();
         var result = await _repository.Create(department, cancellationToken);
         if (!result)
