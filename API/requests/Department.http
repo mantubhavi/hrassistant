@@ -1,0 +1,41 @@
+@API_HostAddress = http://localhost:5105
+
+POST {{API_HostAddress}}/api/department
+Content-Type: application/json
+Accept: application/json
+
+{
+    "Code":"Fin",
+    "Name":"Finance"
+}
+
+###
+
+GET {{API_HostAddress}}/api/department
+Accept: application/json
+
+###
+
+GET {{API_HostAddress}}/api/department/get-single-department?id=d79ba4b9-6d8b-458f-a282-afc054c5ddd4
+Accept: application/json
+###
+
+PUT {{API_HostAddress}}/api/department/d79ba4b9-6d8b-458f-a282-afc054c5ddd4
+Accept: application/json
+Content-Type: application/json
+
+{
+    "code":"Sales",
+    "name":"Sales Department"
+}
+
+###
+
+PUT {{API_HostAddress}}/api/department/status/d79ba4b9-6d8b-458f-a282-afc054c5ddd4
+Accept: application/json
+Content-Type: application/json
+
+{
+    "isActive": false
+}
+###

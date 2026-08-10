@@ -9,7 +9,6 @@ public class DepartmentRepository : IDepartmentRepository
 {
     private readonly ApplicationDbContext _context;
 
-
     public DepartmentRepository(
         ApplicationDbContext context)
     {
@@ -34,5 +33,21 @@ public class DepartmentRepository : IDepartmentRepository
         CancellationToken cancellationToken = default)
     {
         return await _context.Departments.ToListAsync(cancellationToken);
+    }
+
+    public async Task<Department?> GetDepartmentById(Guid id, CancellationToken cancellationToken)
+    {
+        return await _context.Departments.FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
+    }
+
+    public async Task<bool> Update(Department department, CancellationToken cancellationToken = default)
+    {
+        _context.Departments.Update(department);
+        return await _context.SaveChangesAsync(cancellationToken) > 0;
+    }
+
+    public async Task<bool> UpdateDepartmentStatus(Guid id, CancellationToken cancellationToken = default)
+    {
+        return await _context.SaveChangesAsync(cancellationToken) > 0;
     }
 }

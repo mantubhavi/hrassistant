@@ -23,7 +23,7 @@ public class Department
     public void Update(string code, string name)
     {
         Code = code.Trim().ToUpper();
-        Name = Name.Trim();
+        Name = name.Trim();
         IsActive = true;
         UpdateAt = DateTime.UtcNow;
     }

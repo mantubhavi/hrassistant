@@ -1,4 +1,4 @@
-using Application.Departments.Get;
+using Application.Features.Departments.Get;
 using Application.Features.Departments.Interfaces;
 using Domain.Entities;
 using Moq;

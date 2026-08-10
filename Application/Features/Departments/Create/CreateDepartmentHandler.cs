@@ -1,4 +1,3 @@
-using Domain.Entities;
 using Application.Common.Models;
 using Application.Features.Departments.Interfaces;
 using Application.Common.Interfaces;
@@ -20,8 +19,7 @@ public class CreateDepartmentHandler
 
     public async Task<ApiResponse<DepartmentResponse>> Handle(
         CreateDepartmentCommand command,
-        CancellationToken cancellationToken
-        )
+        CancellationToken cancellationToken = default)
     {
         var errors = _validator.Validate(command);
         if (errors.Any())

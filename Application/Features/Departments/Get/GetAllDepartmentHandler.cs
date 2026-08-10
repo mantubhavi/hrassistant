@@ -1,8 +1,7 @@
 using Application.Common.Models;
-using Application.Features.Departments;
 using Application.Features.Departments.Interfaces;
 
-namespace Application.Departments.Get;
+namespace Application.Features.Departments.Get;
 
 public class GetAllDepartmentHandler
 {
@@ -14,7 +13,7 @@ public class GetAllDepartmentHandler
     }
 
     public async Task<ApiResponse<List<DepartmentResponse>>> GetAllDepartments(
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken = default)
     {
         var departments = await _departmentRepository.GetAllDepartments(cancellationToken);
         if (departments is null || departments.Count <= 0)
